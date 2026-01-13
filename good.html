@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg,#fff7fb,#ffe3f1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* floating hearts */
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 7s linear forwards;
+  pointer-events: none;
+  opacity: .8;
+}
+
+@keyframes float {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-120vh) scale(1.7); opacity: 0; }
+}
+
+/* MAIN CARD */
+.card {
+  width: 92%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 28px;
+  position: relative;
+  transition: 0.3s;
+  border: 2px solid transparent;
+}
+
+/* neon glow on hover */
+.card:hover {
+  border-color: #ff6fb3;
+  box-shadow:
+    0 0 12px rgba(255,105,180,0.4),
+    0 0 30px rgba(255,105,180,0.25);
+}
+
+/* title */
+h1 {
+  text-align: center;
+  color: #ff3e8d;
+  font-family: "Playfair Display", serif;
+  text-shadow: 0 0 10px rgba(255,62,141,.4);
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* input wrapper */
+.field {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+/* emoji helper */
+.helper {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.field.active .helper {
+  opacity: 1;
+}
+
+/* inputs */
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  outline: none;
+  transition: 0.25s;
+}
+
+input:focus {
+  border-color: #ff5fa2;
+  box-shadow: 0 0 12px rgba(255,95,162,0.4);
+}
+
+/* button */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 16px;
+  margin-top: 10px;
+  background: linear-gradient(90deg,#ff3e8d,#ff8ccf);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255,62,141,.5);
+  transition: 0.25s;
+}
+
+button:hover {
+  transform: scale(1.04);
+}
+
+/* links */
+.link {
+  text-align: center;
+  color: #ff3e8d;
+  font-size: 14px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+/* small pulse hearts */
+.hearts-row {
+  text-align: center;
+  margin: 10px 0;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- LOGIN -->
+  <div id="loginBox">
+    <h1>Welcome Back 💖</h1>
+    <div class="subtitle">Login with love</div>
+
+    <div class="hearts-row">💗 💕 💖 💘</div>
+
+    <div class="field">
+      <input id="loginUser" placeholder="User ID">
+      <span class="helper">💞</span>
+    </div>
+
+    <div class="field">
+      <input id="loginPass" type="password" placeholder="Password">
+      <span class="helper" id="passEmoji">🙈</span>
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <div class="link" onclick="showForgot()">Forgot password?</div>
+    <div class="link" onclick="showSignup()">Create account</div>
+  </div>
+
+  <!-- SIGNUP -->
+  <div id="signupBox" class="hidden">
+    <h1>Create Account 💕</h1>
+    <div class="subtitle">Fill with love</div>
+
+    <div class="hearts-row">💖 💗 💞 💘</div>
+
+    <div class="field"><input id="name" placeholder="Full Name"><span class="helper">🥰</span></div>
+    <div class="field"><input id="phone" placeholder="Phone Number"><span class="helper">📱</span></div>
+    <div class="field"><input id="email" placeholder="Email Address"><span class="helper">💌</span></div>
+    <div class="field"><input id="pincode" placeholder="Pincode"><span class="helper">📍</span></div>
+    <div class="field"><input id="age" type="number" placeholder="Age"><span class="helper">🎂</span></div>
+    <div class="field"><input id="password" type="password" placeholder="Password"><span class="helper">🙈</span></div>
+
+    <button onclick="createAccount()">Create Account</button>
+    <div class="link" onclick="showLogin()">Already have an account?</div>
+  </div>
+
+  <!-- FORGOT -->
+  <div id="forgotBox" class="hidden">
+    <h1>Forgot Password 💔</h1>
+    <div class="subtitle">We still care 💞</div>
+
+    <div class="field">
+      <input id="forgotEmail" placeholder="Enter your email">
+      <span class="helper">💌</span>
+    </div>
+
+    <button onclick="resetPassword()">Reset Password</button>
+    <div class="link" onclick="showLogin()">Back to Login</div>
+  </div>
+
+</div>
+
+<script>
+/* floating hearts */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = ["💗","💖","💕","💞","💘"][Math.floor(Math.random()*5)];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = 16 + Math.random()*20 + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 7000);
+}, 700);
+
+/* focus heart helper */
+document.querySelectorAll(".field input").forEach(input => {
+  input.addEventListener("focus", () => {
+    input.parentElement.classList.add("active");
+  });
+  input.addEventListener("blur", () => {
+    input.parentElement.classList.remove("active");
+  });
+});
+
+/* password eyes */
+const passInput = document.getElementById("loginPass");
+const passEmoji = document.getElementById("passEmoji");
+
+passInput.addEventListener("input", () => {
+  passEmoji.textContent = passInput.value.length ? "👀" : "🙈";
+});
+
+/* navigation */
+function showSignup() {
+  loginBox.classList.add("hidden");
+  forgotBox.classList.add("hidden");
+  signupBox.classList.remove("hidden");
+}
+
+function showLogin() {
+  signupBox.classList.add("hidden");
+  forgotBox.classList.add("hidden");
+  loginBox.classList.remove("hidden");
+}
+
+function showForgot() {
+  loginBox.classList.add("hidden");
+  signupBox.classList.add("hidden");
+  forgotBox.classList.remove("hidden");
+}
+
+/* demo logic */
+function createAccount() {
+  alert("Account created 💖 (demo)");
+  showLogin();
+}
+
+function login() {
+  alert("Login successful 💕 (demo)");
+}
+
+function resetPassword() {
+  alert("Reset link sent 💌 (demo)");
+}
+</script>
+
+</body>
+</html>
